@@ -1,7 +1,9 @@
 import React from 'react';
-import { ArrowDown, Compass, Sparkles } from 'lucide-react';
+import { ArrowDown, Compass, Sparkles, ShoppingBag } from 'lucide-react';
+import { PRODUCTS } from '../data/products';
 
-export default function Hero() {
+export default function Hero({ onOrderNow }) {
+  const product = PRODUCTS[0];
   return (
     <section id="home" className="relative min-h-[96vh] lg:min-h-screen pt-32 lg:pt-36 pb-20 flex items-center overflow-hidden bg-[#FAF7F2] luxury-noise">
       
@@ -75,22 +77,22 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Editorial Exploration CTAs - No Cart / Buy Buttons */}
+            {/* Action Buttons with Buy Now / Order Now */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+              <button
+                onClick={() => onOrderNow && onOrderNow(product)}
+                className="px-8 py-4 bg-[#121110] text-[#FAF7F2] hover:bg-[#C5A059] hover:text-[#121110] text-[11px] uppercase tracking-[0.25em] font-medium transition-all duration-500 flex items-center justify-center gap-3 border border-[#121110] hover:border-[#C5A059] shadow-lg hover:shadow-2xl group cursor-pointer"
+              >
+                <ShoppingBag size={15} />
+                <span>Order Now · {product.formattedPrice}</span>
+              </button>
+
               <a
                 href="#collection"
-                className="px-8 py-4 bg-[#121110] text-[#FAF7F2] hover:bg-[#C5A059] hover:text-[#121110] text-[11px] uppercase tracking-[0.25em] font-medium transition-all duration-500 flex items-center justify-center gap-3 border border-[#121110] hover:border-[#C5A059] shadow-md hover:shadow-xl group"
+                className="px-8 py-4 bg-transparent text-[#121110] hover:text-[#9E7D3B] hover:bg-[#EFE9DE]/60 text-[11px] uppercase tracking-[0.25em] font-medium transition-all duration-500 flex items-center justify-center gap-2 border border-[#121110]/20 hover:border-[#C5A059]"
               >
                 <span>Explore The Collection</span>
                 <ArrowDown size={14} className="transition-transform duration-300 group-hover:translate-y-0.5" />
-              </a>
-
-              <a
-                href="#notes"
-                className="px-8 py-4 bg-transparent text-[#121110] hover:text-[#9E7D3B] hover:bg-[#EFE9DE]/60 text-[11px] uppercase tracking-[0.25em] font-medium transition-all duration-500 flex items-center justify-center gap-2 border border-[#121110]/20 hover:border-[#C5A059]"
-              >
-                <Compass size={14} className="text-[#C5A059]" />
-                <span>Olfactory Architecture</span>
               </a>
             </div>
 
@@ -164,9 +166,18 @@ export default function Hero() {
                       </div>
                     </div>
 
-                    <p className="font-serif text-xs italic text-[#78716A] leading-relaxed">
-                      "A quiet masterwork forged with natural travertine stone, hand-polished amber crystal, and sacred Mysore sandalwood."
-                    </p>
+                    <div className="flex items-center justify-between pt-3 border-t border-[#EFE9DE]">
+                      <p className="font-serif text-xs italic text-[#78716A] leading-relaxed pr-2">
+                        "Travertine stone, amber crystal, & sacred Mysore sandalwood."
+                      </p>
+                      <button
+                        onClick={() => onOrderNow && onOrderNow(product)}
+                        className="px-4 py-2 bg-[#121110] text-[#FAF7F2] hover:bg-[#C5A059] hover:text-[#121110] text-[9.5px] uppercase tracking-[0.2em] font-medium transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <ShoppingBag size={12} />
+                        <span>Buy Now</span>
+                      </button>
+                    </div>
                   </div>
 
                 </div>

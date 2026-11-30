@@ -1,8 +1,8 @@
 import React from 'react';
 import { PRODUCTS } from '../data/products';
-import { Eye, Sparkles, Droplets, Clock, Compass } from 'lucide-react';
+import { Eye, Sparkles, Droplets, Clock, Compass, ShoppingBag } from 'lucide-react';
 
-export default function Collection({ onOpenDetails }) {
+export default function Collection({ onOpenDetails, onOrderNow }) {
   return (
     <section id="collection" className="py-28 lg:py-40 bg-[#FAF7F2] relative overflow-hidden">
       
@@ -67,19 +67,26 @@ export default function Collection({ onOpenDetails }) {
                   Edition 0{idx + 1}
                 </div>
 
-                {/* Hover Reveal Action: View Dossier */}
-                <div className="absolute inset-x-6 bottom-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                {/* Hover Reveal Actions: Order Now & View Dossier */}
+                <div className="absolute inset-x-4 bottom-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 flex gap-2">
+                  <button
+                    onClick={() => onOrderNow && onOrderNow(item)}
+                    className="flex-1 py-3 bg-[#121110] text-[#FAF7F2] hover:bg-[#C5A059] hover:text-[#121110] text-[9.5px] uppercase tracking-[0.2em] font-medium transition-colors flex items-center justify-center gap-1.5 border border-[#C5A059]/40 shadow-xl cursor-pointer"
+                  >
+                    <ShoppingBag size={13} />
+                    <span>Order Now</span>
+                  </button>
                   <button
                     onClick={() => onOpenDetails(item)}
-                    className="w-full py-3.5 bg-[#121110]/95 backdrop-blur-md text-[#FAF7F2] hover:bg-[#C5A059] hover:text-[#121110] text-[10px] uppercase tracking-[0.25em] font-medium transition-colors flex items-center justify-center gap-2 border border-[#C5A059]/40 shadow-xl"
+                    className="p-3 bg-[#FAF7F2]/95 text-[#121110] hover:bg-[#C5A059] hover:text-[#121110] transition-colors border border-[#C5A059]/40 shadow-xl cursor-pointer"
+                    title="View Olfactory Dossier"
                   >
                     <Eye size={14} />
-                    <span>View Olfactory Dossier</span>
                   </button>
                 </div>
               </div>
 
-              {/* Card Bottom Content - Pure Perfume Details */}
+              {/* Card Bottom Content - Perfume Details & Order Button */}
               <div className="p-7 lg:p-8 flex flex-col justify-between flex-1 bg-[#FAF7F2]">
                 
                 <div>
@@ -134,20 +141,30 @@ export default function Collection({ onOpenDetails }) {
                   </div>
                 </div>
 
-                {/* Price and Details Trigger Row */}
-                <div className="pt-6 flex items-center justify-between">
+                {/* Price and Order Now / Details Row */}
+                <div className="pt-6 flex items-center justify-between gap-3">
                   <div>
                     <span className="text-[9px] uppercase tracking-[0.2em] text-[#78716A] block">Valuation</span>
                     <span className="font-serif text-2xl font-medium text-[#121110]">{item.formattedPrice}</span>
                   </div>
 
-                  <button
-                    onClick={() => onOpenDetails(item)}
-                    className="px-4 py-2.5 bg-transparent hover:bg-[#121110] text-[#121110] hover:text-[#FAF7F2] text-[10px] uppercase tracking-[0.22em] font-medium transition-all duration-300 flex items-center gap-2 border border-[#121110]/30 hover:border-[#121110]"
-                  >
-                    <Eye size={13} />
-                    <span>Details</span>
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => onOrderNow && onOrderNow(item)}
+                      className="px-4 py-2.5 bg-[#121110] text-[#FAF7F2] hover:bg-[#C5A059] hover:text-[#121110] text-[10px] uppercase tracking-[0.2em] font-medium transition-colors flex items-center gap-1.5 border border-[#121110] hover:border-[#C5A059] shadow-sm cursor-pointer"
+                    >
+                      <ShoppingBag size={12} />
+                      <span>Order Now</span>
+                    </button>
+
+                    <button
+                      onClick={() => onOpenDetails(item)}
+                      className="p-2.5 bg-transparent hover:bg-[#EFE9DE] text-[#121110] text-[10px] uppercase tracking-[0.22em] font-medium transition-all duration-300 border border-[#121110]/20 hover:border-[#C5A059] cursor-pointer"
+                      title="View Olfactory Profile"
+                    >
+                      <Eye size={13} />
+                    </button>
+                  </div>
                 </div>
 
               </div>

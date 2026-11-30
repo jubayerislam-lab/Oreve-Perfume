@@ -1,7 +1,7 @@
 import React from 'react';
-import { X, Sparkles, Clock, Wind, Award, Droplets, Compass, Shield } from 'lucide-react';
+import { X, Sparkles, Clock, Wind, Award, Droplets, Compass, Shield, ShoppingBag } from 'lucide-react';
 
-export default function ProductModal({ product, isOpen, onClose }) {
+export default function ProductModal({ product, isOpen, onClose, onOrderNow }) {
   if (!isOpen || !product) return null;
 
   return (
@@ -148,19 +148,32 @@ export default function ProductModal({ product, isOpen, onClose }) {
 
               </div>
 
-              {/* Dossier Footnote & Close */}
-              <div className="pt-4 border-t border-[#EFE9DE] flex items-center justify-between">
+              {/* Dossier Footnote & Order Action */}
+              <div className="pt-4 border-t border-[#EFE9DE] flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="text-[10.5px] text-[#78716A] flex items-center gap-2">
                   <Shield size={13} className="text-[#C5A059]" />
                   <span>Hand-Bottled at the Grasse Sanctuary</span>
                 </div>
 
-                <button
-                  onClick={onClose}
-                  className="px-6 py-2.5 bg-[#121110] text-[#FAF7F2] hover:bg-[#C5A059] hover:text-[#121110] text-[10px] uppercase tracking-[0.25em] font-medium transition-colors"
-                >
-                  Close Dossier
-                </button>
+                <div className="flex items-center gap-3 w-full sm:w-auto">
+                  <button
+                    onClick={() => {
+                      onClose();
+                      if (onOrderNow) onOrderNow(product);
+                    }}
+                    className="flex-1 sm:flex-none px-6 py-2.5 bg-[#121110] text-[#FAF7F2] hover:bg-[#C5A059] hover:text-[#121110] text-[10px] uppercase tracking-[0.2em] font-medium transition-colors flex items-center justify-center gap-1.5 border border-[#121110] hover:border-[#C5A059] cursor-pointer"
+                  >
+                    <ShoppingBag size={13} />
+                    <span>Order Now · {product.formattedPrice}</span>
+                  </button>
+
+                  <button
+                    onClick={onClose}
+                    className="px-4 py-2.5 bg-transparent hover:bg-[#EFE9DE] text-[#78716A] hover:text-[#121110] text-[10px] uppercase tracking-[0.2em] font-medium transition-colors border border-[#121110]/20 cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </div>
               </div>
 
             </div>

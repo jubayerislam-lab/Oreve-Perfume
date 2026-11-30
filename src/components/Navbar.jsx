@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight, Sparkles } from 'lucide-react';
+import { Menu, X, ArrowRight, Sparkles, ShoppingBag } from 'lucide-react';
 
-export default function Navbar({ onOpenInquiry }) {
+export default function Navbar({ onOrderNow }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -89,22 +89,23 @@ export default function Navbar({ onOpenInquiry }) {
               ))}
             </nav>
 
-            <a
-              href="#consultation"
-              className="inline-flex items-center gap-2 px-5 py-2 text-[10px] uppercase tracking-[0.24em] font-medium text-[#121110] hover:text-[#FAF7F2] hover:bg-[#121110] border border-[#C5A059]/60 hover:border-[#121110] transition-all duration-500"
+            <button
+              onClick={() => onOrderNow && onOrderNow()}
+              className="inline-flex items-center gap-2 px-5 py-2 text-[10px] uppercase tracking-[0.24em] font-medium bg-[#121110] text-[#FAF7F2] hover:bg-[#C5A059] hover:text-[#121110] border border-[#C5A059]/60 hover:border-[#C5A059] transition-all duration-300 shadow-sm cursor-pointer"
             >
-              <span>Consultation</span>
-            </a>
+              <ShoppingBag size={13} />
+              <span>Order Now</span>
+            </button>
           </div>
 
-          {/* Mobile Right Accent */}
+          {/* Mobile Right Action */}
           <div className="lg:hidden">
-            <a
-              href="#collection"
-              className="text-[9px] uppercase tracking-[0.25em] text-[#C5A059] border-b border-[#C5A059]/40 pb-0.5"
+            <button
+              onClick={() => onOrderNow && onOrderNow()}
+              className="text-[9.5px] uppercase tracking-[0.2em] font-medium bg-[#121110] text-[#FAF7F2] px-3 py-1.5 border border-[#C5A059]/50"
             >
-              Editions
-            </a>
+              Order Now
+            </button>
           </div>
 
         </div>

@@ -1,8 +1,8 @@
 import React from 'react';
-import { Sparkles, Eye, Droplet, Clock, Compass, Shield, Feather } from 'lucide-react';
+import { Sparkles, Eye, Droplet, Clock, Compass, Shield, Feather, ShoppingBag } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 
-export default function FeaturedProduct({ onOpenDetails }) {
+export default function FeaturedProduct({ onOpenDetails, onOrderNow }) {
   const product = PRODUCTS[0]; // OREVÉ NO. 01
 
   return (
@@ -170,14 +170,22 @@ export default function FeaturedProduct({ onOpenDetails }) {
 
             </div>
 
-            {/* Editorial Action: View Full Olfactory Dossier */}
-            <div className="pt-6 border-t border-[#EFE9DE]">
+            {/* Actions: Order Now / Buy Now & View Dossier */}
+            <div className="pt-6 border-t border-[#EFE9DE] flex flex-col sm:flex-row gap-3">
+              <button
+                onClick={() => onOrderNow && onOrderNow(product)}
+                className="flex-1 py-4 bg-[#121110] text-[#FAF7F2] hover:bg-[#C5A059] hover:text-[#121110] text-[11px] uppercase tracking-[0.25em] font-medium transition-all duration-500 flex items-center justify-center gap-2 border border-[#121110] hover:border-[#C5A059] shadow-lg cursor-pointer"
+              >
+                <ShoppingBag size={15} />
+                <span>Order Now · {product.formattedPrice}</span>
+              </button>
+
               <button
                 onClick={() => onOpenDetails(product)}
-                className="w-full py-4 bg-[#121110] text-[#FAF7F2] hover:bg-[#C5A059] hover:text-[#121110] text-[11px] uppercase tracking-[0.25em] font-medium transition-all duration-500 flex items-center justify-center gap-3 border border-[#121110] hover:border-[#C5A059]"
+                className="sm:px-6 py-4 bg-transparent text-[#121110] hover:bg-[#EFE9DE] text-[11px] uppercase tracking-[0.22em] font-medium transition-all duration-500 flex items-center justify-center gap-2 border border-[#121110]/25 hover:border-[#C5A059] cursor-pointer"
               >
                 <Eye size={15} />
-                <span>Explore Full Olfactory Profile & Provenance</span>
+                <span>View Dossier</span>
               </button>
             </div>
 

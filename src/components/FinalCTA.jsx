@@ -1,8 +1,8 @@
 import React from 'react';
-import { ArrowDown, Compass, Sparkles, MapPin, Feather } from 'lucide-react';
+import { ArrowDown, Compass, Sparkles, MapPin, Feather, ShoppingBag } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 
-export default function FinalCTA({ onOpenInquiry }) {
+export default function FinalCTA({ onOrderNow }) {
   const product = PRODUCTS[0]; // OREVÉ NO. 01
 
   return (
@@ -76,22 +76,22 @@ export default function FinalCTA({ onOpenInquiry }) {
                 </div>
               </div>
 
-              {/* Editorial CTAs (No Commerce / Cart Clutter) */}
+              {/* Action Buttons: Order Now & Explore Collection */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <button
+                  onClick={() => onOrderNow && onOrderNow(product)}
+                  className="px-8 py-4 bg-[#121110] text-[#FAF7F2] hover:bg-[#C5A059] hover:text-[#121110] text-[11px] uppercase tracking-[0.25em] font-medium transition-all duration-500 flex items-center justify-center gap-2.5 border border-[#121110] hover:border-[#C5A059] shadow-lg cursor-pointer"
+                >
+                  <ShoppingBag size={15} />
+                  <span>Order Now · {product.formattedPrice}</span>
+                </button>
+
                 <a
                   href="#collection"
-                  className="px-8 py-4 bg-[#121110] text-[#FAF7F2] hover:bg-[#C5A059] hover:text-[#121110] text-[11px] uppercase tracking-[0.25em] font-medium transition-all duration-500 flex items-center justify-center gap-3 border border-[#121110] hover:border-[#C5A059]"
+                  className="px-8 py-4 bg-transparent text-[#121110] hover:bg-[#EFE9DE] text-[11px] uppercase tracking-[0.25em] font-medium transition-all duration-500 flex items-center justify-center gap-2 border border-[#121110]/30 hover:border-[#C5A059]"
                 >
                   <span>Explore The Full Collection</span>
                   <ArrowDown size={14} />
-                </a>
-
-                <a
-                  href="#concierge"
-                  className="px-8 py-4 bg-transparent text-[#121110] hover:bg-[#EFE9DE] text-[11px] uppercase tracking-[0.25em] font-medium transition-all duration-500 flex items-center justify-center gap-2 border border-[#121110]/30 hover:border-[#C5A059]"
-                >
-                  <MapPin size={14} className="text-[#C5A059]" />
-                  <span>Flagship Atelier & Boutiques</span>
                 </a>
               </div>
 
@@ -112,16 +112,25 @@ export default function FinalCTA({ onOpenInquiry }) {
                   The Art of Your Presence
                 </div>
 
-                <div className="absolute bottom-6 left-6 right-6 text-center">
-                  <span className="font-serif text-2xl text-[#FAF7F2] font-light tracking-wide block">
-                    OREVÉ NO. 01
-                  </span>
-                  <span className="text-[10px] uppercase tracking-[0.3em] text-[#E2C68A] block mt-0.5">
-                    Amber & Woods · 100ml
-                  </span>
-                  <span className="font-serif text-lg text-[#FAF7F2] font-medium block mt-1">
-                    {product.formattedPrice}
-                  </span>
+                <div className="absolute bottom-6 left-6 right-6 text-center space-y-2">
+                  <div>
+                    <span className="font-serif text-2xl text-[#FAF7F2] font-light tracking-wide block">
+                      OREVÉ NO. 01
+                    </span>
+                    <span className="text-[10px] uppercase tracking-[0.3em] text-[#E2C68A] block mt-0.5">
+                      Amber & Woods · 100ml
+                    </span>
+                    <span className="font-serif text-lg text-[#FAF7F2] font-medium block mt-1">
+                      {product.formattedPrice}
+                    </span>
+                  </div>
+                  <button
+                    onClick={() => onOrderNow && onOrderNow(product)}
+                    className="w-full py-2.5 bg-[#FAF7F2] text-[#121110] hover:bg-[#C5A059] hover:text-[#FAF7F2] text-[10px] uppercase tracking-[0.2em] font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-md"
+                  >
+                    <ShoppingBag size={12} />
+                    <span>Buy Now</span>
+                  </button>
                 </div>
               </div>
             </div>
