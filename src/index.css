@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Montserrat", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-ivory: #FAF7F2;
+  --color-ivory-warm: #F4EFE6;
+  --color-ivory-light: #FDFBF7;
+  --color-champagne: #E6D5B8;
+  --color-champagne-gold: #C5A059;
+  --color-gold-light: #E2C68A;
+  --color-gold-dark: #9E7D3B;
+  --color-beige-soft: #EFE9DE;
+  --color-sand: #DCD3C1;
+  --color-onyx: #121110;
+  --color-obsidian: #090908;
+  --color-charcoal: #1E1B18;
+  --color-warm-stone: #2A2623;
+  --color-muted-stone: #78716A;
+  --color-muted-light: #A39D93;
+}
+
+/* Custom Base Styles */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #FAF7F2;
+  color: #1E1B18;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Luxury Typography Utilities */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Subtle Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4AF3740;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C5A059;
+}
+
+/* Luxury Grain Texture Overlay (Subtle) */
+.luxury-noise {
+  background-image: radial-gradient(rgba(197, 160, 89, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.dark-luxury-noise {
+  background-image: radial-gradient(rgba(226, 198, 138, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Gold Gradient Accents */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #ECCF96 0%, #C5A059 50%, #9E7D3B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-border {
+  border-image: linear-gradient(to right, rgba(197, 160, 89, 0.1), rgba(197, 160, 89, 0.6), rgba(197, 160, 89, 0.1)) 1;
+}
+
+/* Smooth Image Scale on Hover */
+.image-zoom-container {
+  overflow: hidden;
+}
+.image-zoom-container img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.image-zoom-container:hover img {
+  transform: scale(1.05);
+}
+
+/* Keyframe animations */
+@keyframes fadeInSlow {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-slow {
+  animation: fadeInSlow 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulseGoldGlow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.03);
+  }
+}
+
+.animate-gold-glow {
+  animation: pulseGoldGlow 4s ease-in-out infinite;
+}
